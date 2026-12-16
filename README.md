@@ -9,8 +9,8 @@ Additionally I wrote some tests for the system calls that were added in identify
 
 # Target kernel
 Linux 2.6.32 (32-bit x86). `patch3` was generated against the pristine 2.6.32
-tree (`diff -uNr linux-2.6.32 clean_modified/linux-2.6.32`). It adds two system
-calls and registers them in the syscall table:
+tree (`diff -uNr linux-2.6.32 clean_modified/linux-2.6.32`). For this project,
+it adds two system calls and registers them in the syscall table:
 
 | Syscall | Number | Source | What it does |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Output goes to the kernel log (`printk`), so read it with `dmesg`.
 # Applying the patch
   - Download a fresh copy of the [2.6.32 linux kernel](https://mirrors.edge.kernel.org/pub/linux/kernel/v2.6/) and extract it
   - From the kernel source root: `patch -p1 --dry-run < /path/to/patch3`, then without `--dry-run`
-    (the patch also contains `.config` and generated build files from the author's tree)
+    (the patch also contains `.config`, generated build files from the author's tree, and leftover files from an earlier lab in `my_source/` — `sys_helloworld.c`, `print_self.c`, `print_other.c`, and editor backup `print_other.c~`, with `sys_helloworld`/`print_self`/`print_other` registered as syscalls 337–339 ahead of 340–341)
   - [Recompile](https://medium.freecodecamp.org/building-and-installing-the-latest-linux-kernel-from-source-6d8df5345980) the kernel and install it
   - Reboot into the new kernel
 
